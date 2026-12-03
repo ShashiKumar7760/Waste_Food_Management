@@ -29,7 +29,7 @@ cp server/.env.example server/.env
 
 **Edit `server/.env`:**
 ```env
-MONGODB_URI=mongodb://localhost:27017/food-donation
+MONGO_URI=mongodb://127.0.0.1:27017/food_waste_management
 JWT_SECRET=your_secret_key_here
 NODE_ENV=development
 PORT=5000

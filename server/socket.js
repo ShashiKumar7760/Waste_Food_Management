@@ -9,10 +9,13 @@ const normalizeRoomKey = (value) => String(value || '').trim().toLowerCase();
 
 const initSocket = (httpServer) => {
   io = new Server(httpServer, {
-    cors: {
-      origin: 'http://localhost:5173',
-      credentials: true,
-    },
+   cors: {
+  origin: [
+    'http://localhost:5173',
+    'http://localhost:8080',
+  ],
+  credentials: true,
+},
   });
 
   io.use(async (socket, next) => {

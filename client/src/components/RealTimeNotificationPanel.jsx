@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { io } from 'socket.io-client';
 import { useAuth } from '../context/AuthContext';
 
-const SOCKET_URL = 'http://localhost:5000';
+const SOCKET_URL = window.location.origin;
 
 export default function RealTimeNotificationPanel() {
   const { userToken, ngoToken, deliveryToken } = useAuth();

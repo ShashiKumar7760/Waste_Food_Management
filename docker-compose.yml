@@ -1,0 +1,35 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: waste-food-mongodb
+    restart: unless-stopped
+    volumes:
+      - mongodb_data:/data/db
+
+  backend:
+    image: waste-food-backend:1.0
+    container_name: waste-food-backend
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongodb:27017/food_waste_management
+      JWT_SECRET: change_this_to_a_long_random_secret
+      JWT_EXPIRES_IN: 7d
+      NODE_ENV: production
+    depends_on:
+      - mongodb
+    ports:
+      - "5000:5000"
+
+  frontend:
+    image: waste-food-frontend:1.0
+    container_name: waste-food-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mongodb_data:

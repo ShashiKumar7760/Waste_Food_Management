@@ -58,7 +58,7 @@ cp server/.env.example server/.env
 2. Update values in `server/.env` (minimum required):
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/food_waste_management
+MONGO_URI=mongodb://127.0.0.1:27017/food_waste_management
 PORT=5000
 JWT_SECRET=change_this_to_a_secure_secret
 JWT_EXPIRES_IN=7d

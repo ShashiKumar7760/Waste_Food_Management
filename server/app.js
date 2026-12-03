@@ -14,12 +14,13 @@ const app = express();
 
 // CORS configuration for web, mobile (local), and production
 const allowedOrigins = [
-  'http://localhost:5173', // Web frontend
+  'http://localhost:5173', // Web frontend development
   'http://localhost:3000', // Alternative web port
   'http://localhost:8081', // Expo dev server
+  'http://localhost:8080', // Docker frontend
   'http://10.0.2.2:5000', // Android emulator to host
-  process.env.REACT_APP_URL || null, // Web production
-  process.env.MOBILE_APP_URL || null, // Mobile production
+  process.env.REACT_APP_URL || null,
+  process.env.MOBILE_APP_URL || null,
 ].filter(Boolean);
 
 app.use(cors({
